@@ -7,7 +7,7 @@
 ![Project cover](docs/images/cover.png)
 
 ## About
-Many students around the world can't afford tutoring or don't have a teacher nearby. Glob-ED puts two kinds of help in one free app: an AI tutor powered by OpenAI's `gpt-3.5-turbo`, and a directory of volunteer teachers that students can browse and message. Built solo, it won **MEGA Hacks Summer 2023** in the *Multiple Explorations in the Age of Intelligence* track.
+Many students around the world can't afford tutoring or don't have a teacher nearby. Glob-ED puts two kinds of help in one free app: an AI tutor powered by OpenAI's `gpt-3.5-turbo`, and a directory of volunteer teachers that students can browse and message. Built for the MEGA Hacks 2023 summer hackathon. Not done yet: confirm whether it placed or won a prize, and add it here.
 
 ## Features
 - Answers students' questions in a chat with an AI tutor backed by the OpenAI Chat Completions API.
@@ -38,7 +38,7 @@ Many students around the world can't afford tutoring or don't have a teacher nea
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+ and npm
+- Node.js and npm
 - A Firebase project with Cloud Firestore enabled
 - An OpenAI API key
 - To run on a phone: Android Studio or Xcode. Current Expo Go releases no longer support SDK 48, so the web build is the quickest way to try it.
@@ -116,7 +116,7 @@ This was built for a hackathon, and some parts are still prototypes:
 - Translate the interface into more languages.
 
 ## Author
-**Alaap Joshi** - Computer Science + Cognitive Science, Rutgers University-New Brunswick
+**Alaap Joshi** - Computer Science + Data Science, Rutgers University-New Brunswick
 [GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
 
 ## License
