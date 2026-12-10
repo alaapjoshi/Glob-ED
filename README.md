@@ -7,9 +7,13 @@
 ![Project cover](docs/images/cover.png)
 
 ## About
-Many students around the world can't afford tutoring or don't have a teacher nearby. Glob-ED puts two kinds of help in one free app: an AI tutor powered by OpenAI's `gpt-3.5-turbo`, and a directory of volunteer teachers that students can browse and message. Built for the MEGA Hacks 2023 summer hackathon. Not done yet: confirm whether it placed or won a prize, and add it here.
+
+Many students around the world can't afford tutoring or don't have a teacher nearby. Glob-ED puts two kinds of help in one free app: an AI tutor powered by OpenAI's `gpt-3.5-turbo`, and a directory of volunteer teachers that students can browse and message. It was built for the MEGA Hacks 2023 summer hackathon.
+
+TODO(Alaap): confirm whether it placed or won a prize, and add it here.
 
 ## Features
+
 - Answers students' questions in a chat with an AI tutor backed by the OpenAI Chat Completions API.
 - Lets volunteer teachers sign up with their name, age, specialties, and timezone, saved to Cloud Firestore.
 - Shows students a live list of registered teachers loaded from Firestore.
@@ -17,18 +21,20 @@ Many students around the world can't afford tutoring or don't have a teacher nea
 - Runs on iOS, Android, and the web from one React Native codebase using Expo.
 
 ## Gallery
+
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-1.png" alt="AI tutor chat answering a question about photosynthesis" /><br /><sub>The AI tutor answers a student's question in plain language.</sub></td>
-    <td width="50%"><img src="docs/images/gallery-2.png" alt="Teacher sign-up form with name, age, specialties, and timezone fields" /><br /><sub>Volunteer teachers sign up with a four-field form.</sub></td>
+    <td width="50%"><img src="docs/images/gallery-1.png" alt="AI tutor chat showing the question 'Can you explain photosynthesis simply?' and a short plain-language answer" /><br /><sub>The AI tutor answers a photosynthesis question in the Ai tab</sub></td>
+    <td width="50%"><img src="docs/images/gallery-2.png" alt="Sign Up as a Teacher form filled in with name, age, specialties, and timezone" /><br /><sub>Volunteer teachers sign up with a four-field form</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-3.png" alt="List of three registered teachers with their subjects and timezones" /><br /><sub>Students browse registered teachers loaded from Firestore.</sub></td>
-    <td width="50%"><img src="docs/images/gallery-4.png" alt="Chat screen with a teacher showing two student messages" /><br /><sub>Each teacher card opens a chat screen.</sub></td>
+    <td width="50%"><img src="docs/images/gallery-3.png" alt="Teachers list with three cards, each showing age, specialties, timezone, and a Go to Chat button" /><br /><sub>Registered teachers are listed with a Go to Chat button on each card</sub></td>
+    <td width="50%"><img src="docs/images/gallery-4.png" alt="Chat screen for Priya Raman with two blue student messages about a geometry test" /><br /><sub>A teacher's chat screen shows their specialties and the student's messages</sub></td>
   </tr>
 </table>
 
 ## Tech Stack
+
 | Layer | Technology |
 |---|---|
 | Frontend | React Native 0.71, Expo SDK 48, React Navigation 6, React Native Paper |
@@ -38,12 +44,14 @@ Many students around the world can't afford tutoring or don't have a teacher nea
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js and npm
 - A Firebase project with Cloud Firestore enabled
 - An OpenAI API key
 - To run on a phone: Android Studio or Xcode. Current Expo Go releases no longer support SDK 48, so the web build is the quickest way to try it.
 
 ### Installation
+
 ~~~bash
 git clone https://github.com/alaapjoshi/Glob-ED.git
 cd Glob-ED
@@ -58,16 +66,19 @@ Then add your own keys. They were removed from the repo, and the app will not bu
 3. In `src/screens/HomeScreen.jsx`, change `require('')` to `require('../../assets/Globe-ED.logo.png')` so the logo loads.
 
 ### Usage
+
 ~~~bash
 npm run web       # opens the app in your browser
 npm run android   # Android emulator or device
 npm run ios       # iOS simulator (macOS only)
 ~~~
+
 The app opens on the Home tab. Use the bottom tabs to switch to **Ai** (type a question and tap Send) or **Human** (sign up as a teacher, or tap Get Help to see the teacher list).
 
 On Node 17 or newer, the web build may need `NODE_OPTIONS=--openssl-legacy-provider` because Expo 48 uses Webpack 4-era tooling.
 
 ## Project Structure
+
 ~~~text
 Glob-ED/
   App.jsx                          # entry point: bottom tabs (Home, Ai, Human)
@@ -81,12 +92,12 @@ Glob-ED/
       TeacherListScreen.jsx        # teacher list, reads from Firestore
       TeacherChatScreen.jsx        # chat screen for one teacher
   assets/                          # app icon, splash screen, logo
-  docs/images/                     # README images and their HTML sources
+  docs/images/                     # README images (cover, gallery) and their HTML sources in src/
   app.json                         # Expo config
+  package.json                     # dependencies and run scripts
 ~~~
 
 ## How It Works
-`App.jsx` sets up a Material bottom tab navigator with three tabs. The **Ai** tab keeps the conversation in React state and sends each question to OpenAI's Chat Completions endpoint with Axios, then appends the reply. The **Human** tab has its own stack navigator: the sign-up screen writes a document to the Firestore `teachers` collection, the Get Help screen reads that collection into a list, and each card opens a chat screen with the teacher's details.
 
 ~~~mermaid
 flowchart LR
@@ -102,22 +113,27 @@ flowchart LR
   List --> Chat[Chat screen]
 ~~~
 
-## Known Limitations
+`App.jsx` sets up a Material bottom tab navigator with three tabs. The **Ai** tab keeps the conversation in React state and sends each question to OpenAI's Chat Completions endpoint with Axios, then appends the reply. The **Human** tab has its own stack navigator: the sign-up screen writes a document to the Firestore `teachers` collection, the Get Help screen reads that collection into a list, and each card opens a chat screen with the teacher's details.
+
 This was built for a hackathon, and some parts are still prototypes:
+
 - The OpenAI key is called from the client app. A real release would route requests through a small backend so the key stays secret.
 - Teacher chat messages are kept only on the student's device. Teachers don't receive them yet.
 - The Home screen's feature cards and Get Started button don't navigate anywhere yet.
 - The Firebase config is pasted into two screens instead of living in one shared module.
 
 ## Future Improvements
+
 - Move OpenAI calls to a serverless function and load config from environment variables.
 - Store chat messages in Firestore so teachers and students can talk in real time.
 - Add Firebase Authentication for teacher and student accounts.
 - Translate the interface into more languages.
 
 ## Author
+
 **Alaap Joshi** - Computer Science + Data Science, Rutgers University-New Brunswick
 [GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
 
 ## License
+
 MIT. See [LICENSE](LICENSE).
