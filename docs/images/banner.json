@@ -1,0 +1,26 @@
+{
+ "title": "Glob-ED",
+ "eyebrow": "Learning app prototype",
+ "tagline": "Students can ask an AI tutor questions and browse volunteer teacher profiles.",
+ "chips": [
+  "React Native",
+  "Expo",
+  "Firebase",
+  "OpenAI API"
+ ],
+ "accent": "#38BDF8",
+ "stats": [
+  [
+   "975",
+   "lines of code"
+  ],
+  [
+   "6",
+   "app screens"
+  ],
+  [
+   "7",
+   "commits"
+  ]
+ ]
+}
